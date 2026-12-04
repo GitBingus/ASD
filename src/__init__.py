@@ -2,8 +2,10 @@
 
 import os
 import customtkinter as ctk
+import json
 
 __all__ = [
     "os",
-    "ctk"
+    "ctk",
+    "json",
 ]

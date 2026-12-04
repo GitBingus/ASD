@@ -1,0 +1,9 @@
+{
+    "theme": "Dark",
+    "font": {
+        "font-family": "Helvetica",
+        "font-size": 14
+    },
+    "useScreenDimsForWH": false,
+    "dims": [1280, 720]
+}

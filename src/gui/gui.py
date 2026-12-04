@@ -1,14 +1,30 @@
 from .. import *
-
+from ..logging.logging import *
 
 class App(ctk.CTk):
+    font_family: str
+    font_size: int
+    theme: str
+    useScreenDimsForWH: bool
+    dims: list[int]
+
     def __init__(self):
         super().__init__()
 
-        w, h = self._get_screen_dim()
+        if self.useScreenDimsForWH:
+            w, h = self._get_screen_dim()
+
+        else:
+            w, h = self.dims
+
+        print(w, h)
 
         self.title("Pharmacy Management System")
         self.geometry(f"{(w // 2)}x{(h // 2)}")
+
+        logger.debug(f"{self.winfo_width()}x{self.winfo_height()}")
+
+        print(self.font_size, self.font_family, self.theme)
 
     # gets screen size, for geometry
     def _get_screen_dim(self):
@@ -19,4 +35,4 @@ class App(ctk.CTk):
 
 def run():
     gui = App()
-    gui.mainloop()
+    # gui.mainloop()
