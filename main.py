@@ -1,23 +1,10 @@
-import os
-import customtkinter as ctk
+import src.gui.gui as gui
+import src.logging.logging as lg
 
+logger = lg.logger
 
-class App(ctk.CTk):
-    def __init__(self):
-        super().__init__()
+if __name__ == "__main__":
+    logger.info(f"Logging started: {logger=}")
 
-        self.title("CustomTkinter App")
-        self.geometry("400x300")
-
-        self.label = ctk.CTkLabel(self, text="CCP PMS")
-        self.label.pack(pady=20)
-
-        self.button = ctk.CTkButton(self, text="Click Me", command=self.on_button_click)
-        self.button.pack(pady=10)
-
-    def on_button_click(self):
-        self.label.configure(text="Button Clicked!")
-
-
-gui = App()
-gui.mainloop()
+    logger.debug("Starting GUI")
+    gui.run()
